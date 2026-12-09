@@ -10,8 +10,9 @@ about it before it does?
 
 It starts from a sealed snapshot of the protocols DefiLlama tracks, finds the ones
 that record no token, and ranks them by an implied value the entry computes itself.
-The board covers all 40 protocols on the snapshot's watchlist and adds 186 more
+In the submitted snapshot, the board covers all 40 protocols on the snapshot's watchlist and adds 186 more
 pre-token protocols below the watchlist floor, so the radar finds early names too.
+The snapshot file itself is competition input supplied for the entry and is not shipped in this repo.
 Live-token protocols are kept out of the ranking and shown on their own tab with
 their real market caps, because a market price is a fact and a model number is not.
 
@@ -79,7 +80,7 @@ the output. Running it twice writes the same bytes.
 
 Token Radar 是一个仪表盘，回答每个 DeFi 农民都会问的问题：哪个还没有发币的协议，如果发币了会最值钱？发币之前我应该做些什么？
 
-它从 DefiLlama 跟踪的协议密封快照出发，找出其中没有记录发币的协议，并按参赛作品自己计算的隐含价值排序。榜单覆盖快照观察名单上的全部 40 个协议，还在观察名单门槛之下补了 186 个未发币协议，所以雷达也能发现早期项目。已发币的协议不进入排名，单独放在一个标签页里展示真实市值——因为市场价是事实，模型算出来的数字不是。
+它从 DefiLlama 跟踪的协议密封快照出发，找出其中没有记录发币的协议，并按参赛作品自己计算的隐含价值排序。在提交的快照中，榜单覆盖快照观察名单上的全部 40 个协议，还在观察名单门槛之下补了 186 个未发币协议，所以雷达也能发现早期项目。快照文件本身是比赛提供的输入文件，不随本仓库提供。已发币的协议不进入排名，单独放在一个标签页里展示真实市值——因为市场价是事实，模型算出来的数字不是。
 
 ## 模型（radar-2）
 

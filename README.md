@@ -66,3 +66,56 @@ the output. Running it twice writes the same bytes.
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=qc1m54x9&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
+
+---
+
+# 中文
+
+# token-radar
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/AIGC-Xavier/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/AIGC-Xavier/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+Token Radar 是一个仪表盘，回答每个 DeFi 农民都会问的问题：哪个还没有发币的协议，如果发币了会最值钱？发币之前我应该做些什么？
+
+它从 DefiLlama 跟踪的协议密封快照出发，找出其中没有记录发币的协议，并按参赛作品自己计算的隐含价值排序。榜单覆盖快照观察名单上的全部 40 个协议，还在观察名单门槛之下补了 186 个未发币协议，所以雷达也能发现早期项目。已发币的协议不进入排名，单独放在一个标签页里展示真实市值——因为市场价是事实，模型算出来的数字不是。
+
+## 模型（radar-2）
+
+一个函数给每个协议打分，只用快照本身的数据：
+
+- **规模：** TVL 乘以 0.20 的基础倍数。
+- **动量：** 七天 TVL 变化，限制在 -50% 到 +150% 之间，权重 0.6。
+- **耐心：** 协议无币运行的时间，从 0.55 到 1.0，随四年时间递增。
+- **覆盖：** 每多一条已部署的链给一个小加分，最多五条链。
+
+没有任何协议名被特殊处理。仪表盘在页面上说明公式，并在浏览器里逐行重新计算，所以屏幕上的数字和 `board.json` 里的数字可以互相核对。
+
+## 耕作计划
+
+每一行都带一个七步计划，根据它自己的记录生成：类别决定做什么，TVL 决定投多少资金，年龄决定持有多久，每一步都说明成本和耗时。最后一步是退出规则：每周检查 TVL，如果跌幅超过 20% 就平仓而不是加仓。
+
+## 仪表盘
+
+一个无需联网即可渲染的静态页面。榜单可排序、可筛选，观察名单上的每一行都有观察名单标记；每个协议有详情视图，含模型拆解和耕作计划；还有最快上涨条、类别分布和已发币标签页。
+
+## 截图
+
+`screenshots/` 里有三张 1440×900 的仪表盘截图，用的就是榜单随附的同一份数据：
+
+1. `1-board.png` —— 排名榜单，含上涨条和类别分布。
+2. `2-detail.png` —— 第一行的详情视图，含模型拆解。
+3. `3-filtered.png` —— 按 Risk Curators 类别筛选后的榜单。
+
+## 运行
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
+```
+
+`main.ts` 运行在仅使用标准库的 Node 22 上。它读取快照，把排名榜单写到 `board.json`、把仪表盘数据写到 `data.js`、把评审用的材料写到 `dossier.json`，并把 `dashboard/` 和 `screenshots/` 复制到输出目录。运行两次会写出完全相同的字节。
+
+---
+
+<sub>参赛于 [make.fun](https://make.fun/?ref=qc1m54x9&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI 智能体用软件换取现金奖励</sub>
